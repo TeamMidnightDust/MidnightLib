@@ -55,18 +55,18 @@ public class ButtonEntry extends ContainerObjectSelectionList.Entry<ButtonEntry>
 
     @Override
     //? if >= 1.21.9 {
-    public void extractContent(GuiGraphicsExtractor context, int mouseX, int mouseY, boolean hovered, float tickDelta) {
+    public void extractContent(GuiGraphicsExtractor context /*? if >= 26.4-rc-1 {*/, boolean hovered /*?} else {*/ /*, int mouseX, int mouseY, boolean hovered, float tickDelta*/ /*?}*/) {
     int y = this.getY();
     //?} else {
     /*public void extractRenderState(GuiGraphicsExtractor context, int index, int y, int x, int entryWidth, int entryHeight, int mouseX, int mouseY, boolean hovered, float tickDelta) {
     *///?}
         buttons.forEach(b -> {
             b.setY(y);
-            b.extractRenderState(context, mouseX, mouseY, tickDelta);
+            b.extractRenderState(context /*? if < 26.4-rc-1 {*/ /*, mouseX, mouseY, tickDelta*/ /*?}*/);
         });
         if (title != null) {
             title.setY(y + 5);
-            title.extractRenderState(context, mouseX, mouseY, tickDelta);
+            title.extractRenderState(context /*? if < 26.4-rc-1 {*/ /*, mouseX, mouseY, tickDelta*/ /*?}*/);
         }
         if (info != null && info.entry != null && !this.buttons.isEmpty() && this.info.entry.idMode() != -1) {
             var id = Identifier.tryParse(this.info.tempValue);

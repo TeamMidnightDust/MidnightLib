@@ -15,9 +15,11 @@ import java.util.function.Consumer;
 //? if < 1.21.11
 //import net.minecraft.client.Minecraft;
 
-//? if >= 1.21.8 {
-import net.minecraft.client.renderer.RenderPipelines;
-//?} else if >= 1.21.5 {
+//? if >=26.4-rc-1 {
+import net.minecraft.client.gui.GuiPipeline;
+//?} elif >= 1.21.8 {
+//import net.minecraft.client.renderer.RenderPipelines;
+//?} elif >= 1.21.5 {
 /*import net.minecraft.client.renderer.RenderType;
 *///?}
 //? if <= 1.21.5 {
@@ -87,8 +89,8 @@ public class MidnightColorChooser extends Screen {
 
     @Override
     //~ if >= 26.1 'renderBackground' -> 'extractBackground' {
-    public void extractBackground(final @NotNull GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
-        this.backgroundScreen.extractBackground(graphics, mouseX, mouseY, a);
+    public void extractBackground(final @NotNull GuiGraphicsExtractor graphics  /*? if < 26.4-rc-1 {*/ /*, final int mouseX, final int mouseY, final float a*/ /*?}*/) {
+        this.backgroundScreen.extractBackground(graphics /*? if < 26.4-rc-1 {*/ /*, mouseX, mouseY, a*/ /*?}*/);
         //? if >= 1.21.8 {
         graphics.nextStratum();
         //?} else if 1.21.5 {
@@ -99,7 +101,7 @@ public class MidnightColorChooser extends Screen {
         //RenderSystem.clear(256, Minecraft.ON_OSX);
         //?}
 
-        this.backgroundScreen.extractRenderState(graphics, -1, -1, 1.0f);
+        this.backgroundScreen.extractRenderState(graphics /*? if < 26.4-rc-1 {*/ /*, -1, -1, 1.0f*/ /*?}*/);
 
         //? if >= 1.21.8 {
         graphics.nextStratum();
@@ -108,16 +110,16 @@ public class MidnightColorChooser extends Screen {
         //~ if >= 26.1 'render' -> 'extract'
         this.extractTransparentBackground(graphics);
 
-        graphics.blitSprite(/*? if >= 1.21.8 {*/ RenderPipelines.GUI_TEXTURED, /*?} else if >= 1.21.5 {*/ /*RenderType::guiTextured, *//*?}*/ BACKGROUND_SPRITE, this.popupBounds.x - 18, this.popupBounds.y - 18, this.popupBounds.width + 36, this.popupBounds.height + 36);
+        graphics.blitSprite(/*? if >= 26.4-rc-1 {*/ GuiPipeline.TEXTURED, /*?} elif >= 1.21.8 {*/ /*RenderPipelines.GUI_TEXTURED,*/ /*?} elif >= 1.21.5 {*/ /*RenderType::guiTextured, *//*?}*/ BACKGROUND_SPRITE, this.popupBounds.x - 18, this.popupBounds.y - 18, this.popupBounds.width + 36, this.popupBounds.height + 36);
     }
     //~}
 
     @Override
-    public void extractRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+    public void extractRenderState(@NotNull GuiGraphicsExtractor graphics  /*? if < 26.4-rc-1 {*/ /*, int mouseX, int mouseY, float a*/ /*?}*/) {
+        super.extractRenderState(graphics /*? if < 26.4-rc-1 {*/ /*, mouseX, mouseY, a*/ /*?}*/);
         int textWidth = font.width(title) + 10;
 
-        graphics.blitSprite(/*? if >= 1.21.8 {*/ RenderPipelines.GUI_TEXTURED, /*?} else if >= 1.21.5 {*/ /*RenderType::guiTextured, *//*?}*/ BACKGROUND_SPRITE, this.popupBounds.x + popupBounds.width / 2 - textWidth / 2, this.popupBounds.y - 16, textWidth, 10);
+        graphics.blitSprite(/*? if >= 26.4-rc-1 {*/ GuiPipeline.TEXTURED, /*?} elif >= 1.21.8 {*/ /*RenderPipelines.GUI_TEXTURED,*/ /*?} elif >= 1.21.5 {*/ /*RenderType::guiTextured, *//*?}*/ BACKGROUND_SPRITE, this.popupBounds.x + popupBounds.width / 2 - textWidth / 2, this.popupBounds.y - 16, textWidth, 10);
         graphics.centeredText(font, title, popupBounds.x + popupBounds.width / 2, popupBounds.y - 15, 0xFFFFFFFF);
         graphics.fill(popupBounds.x, popupBounds.y + 4, popupBounds.x + 64, popupBounds.y + 68, selectedColor.getRGB());
     }

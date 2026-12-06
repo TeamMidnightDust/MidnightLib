@@ -36,9 +36,9 @@ public class MidnightConfigOverviewScreen extends Screen {
         super.init();
     }
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(context, mouseX, mouseY, delta);
-        this.list.extractRenderState(context, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor context /*? if < 26.4-rc-1 {*/ /*, int mouseX, int mouseY, float delta*/ /*?}*/) {
+        super.extractRenderState(context /*? if < 26.4-rc-1 {*/ /*, mouseX, mouseY, delta*/ /*?}*/);
+        this.list.extractRenderState(context /*? if < 26.4-rc-1 {*/ /*, mouseX, mouseY, delta*/ /*?}*/);
         context.centeredText(font, title, width / 2, 10, 0xFFFFFFFF);
     }
 }

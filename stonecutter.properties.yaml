@@ -57,12 +57,19 @@ publish:
     - "26.3"
   mod.fabric_mc_range: ">=26.3"
   mod.neoforge_mc_range: "[26.3,)"
+"26.4":
+  mod.mc_releases:
+    - "26.4"
+  mod.fabric_mc_range: ">=26.4-rc.1"
+  mod.neoforge_mc_range: "[26.4,)"
 
-loomx.loom_version: "1.17-SNAPSHOT"
+
+loomx.loom_version: "1.19-SNAPSHOT"
 
 # Loader-specific dependencies
 fabric:deps: # https://fabricmc.net/develop/
-  fabric_loader: 0.19.5
+  fabric_loader: 0.20.1
+  # >> modmenu: https://modrinth.com/mod/modmenu
   "1.21.1":
     fabric_api: 0.114.0+1.21.1
     modmenu: 11.0.3
@@ -87,6 +94,9 @@ fabric:deps: # https://fabricmc.net/develop/
   "26.3":
     fabric_api: 0.160.4+26.3
     modmenu: 21.0.0-beta.1
+  "26.4":
+    fabric_api: 0.169.1+26.4
+    modmenu: 22.0.0-beta.2
 
 neoforge:deps: # https://neoforged.net/
   "1.21.1":
@@ -105,3 +115,6 @@ neoforge:deps: # https://neoforged.net/
     neoforge_loader: 26.2.0.1-beta
   "26.3":
     neoforge_loader: 26.3.0.0-beta
+  "26.4":
+    neoforge_loader: <UNAVAILABLE>
+
