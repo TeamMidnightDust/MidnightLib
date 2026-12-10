@@ -55,12 +55,12 @@ publish:
 "26.3":
   mod.mc_releases:
     - "26.3"
-  mod.fabric_mc_range: ">=26.3"
-  mod.neoforge_mc_range: "[26.3,)"
+  mod.fabric_mc_range: ">=26.3 <26.4"
+  mod.neoforge_mc_range: "[26.3, 26.4)"
 "26.4":
   mod.mc_releases:
     - "26.4"
-  mod.fabric_mc_range: ">=26.4-rc.1"
+  mod.fabric_mc_range: ">=26.4"
   mod.neoforge_mc_range: "[26.4,)"
 
 
@@ -116,5 +116,4 @@ neoforge:deps: # https://neoforged.net/
   "26.3":
     neoforge_loader: 26.3.0.0-beta
   "26.4":
-    neoforge_loader: <UNAVAILABLE>
-
+    neoforge_loader: 26.4.0.4-beta
