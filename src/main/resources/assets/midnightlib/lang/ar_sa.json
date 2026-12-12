@@ -1,0 +1,18 @@
+{
+	"midnightlib.overview.title":"نظرة عامة على MidnightConfig",
+	"midnightlib.midnightconfig.title":"إعدادات MidnightLib",
+	"midnightlib.midnightconfig.config_screen_list":"تفعيل قائمة شاشات الإعدادات",
+	"midnightlib.midnightconfig.enum.ConfigButton.TRUE":"§aنعم",
+	"midnightlib.midnightconfig.enum.ConfigButton.FALSE":"§cلا",
+	"midnightlib.midnightconfig.enum.ConfigButton.MODMENU":"§bModMenu",
+	"midnightlib.modrinth":"Modrinth",
+	"midnightlib.curseforge":"CurseForge",
+	"midnightlib.wiki":"الويكي",
+    "midnightconfig.action.list_index": "تحرير القائمة عند الفهرس %s",
+    "midnightconfig.action.color_chooser": "فتح منتقي الألوان",
+    "midnightconfig.action.file_chooser": "فتح منتقي الملفات",
+    "midnightconfig.color_chooser.title": "اختر لونًا",
+    "midnightconfig.color_chooser.hue": "درجة اللون: %s",
+    "midnightconfig.color_chooser.saturation": "التشبع: %s",
+    "midnightconfig.color_chooser.brightness": "السطوع: %s"
+}
