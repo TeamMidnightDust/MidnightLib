@@ -10,6 +10,10 @@ import java.util.Objects;
 
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+//? if >= 26.4 {
+import net.minecraft.commands.arguments.*;
+import net.minecraft.commands.CommandPermissionLevels;
+//?}
 import net.minecraft.network.chat.Component;
 
 //? fabric
@@ -44,25 +48,38 @@ public class AutoCommand /*? fabric {*/ implements DedicatedServerModInitializer
                         .then(Commands.argument(VALUE, getArgType()).executes(ctx -> setValueFromArg(ctx, action))));
         } else command = command.then(Commands.argument(VALUE, getArgType()).executes(ctx -> setValueFromArg(ctx, "")));
 
-        PlatformFunctions.registerCommand(Commands.literal("midnightconfig").requires(source ->
-                source/*? if >= 1.21.11 {*/.permissions().hasPermission(new Permission.HasCommandLevel(PermissionLevel.GAMEMASTERS))/*?} else {*/ /*.hasPermission(2) *//*?}*/).then(Commands.literal(modid).then(command)));
+        PlatformFunctions.registerCommand(Commands.literal("midnightconfig")
+                //? if >= 26.4 {
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+                //?} elif >= 1.21.11 {
+                //.requires(source -> source.permissions().hasPermission(new Permission.HasCommandLevel(PermissionLevel.GAMEMASTERS)))
+                //?} else {
+                //.requires(source -> source.hasPermission(2))
+                //?}
+                .then(Commands.literal(modid).then(command)));
     }
 
     public ArgumentType<?> getArgType() {
+        //~ if >= 26.4 'ArgumentType' -> 'Argument' {
         Entry entry = field.getAnnotation(Entry.class);
-        if (type == int.class) return IntegerArgumentType.integer((int) entry.min(), (int) entry.max());
-        else if (type == double.class) return DoubleArgumentType.doubleArg(entry.min(), entry.max());
-        else if (type == float.class) return FloatArgumentType.floatArg((float) entry.min(), (float) entry.max());
-        else if (type == boolean.class) return BoolArgumentType.bool();
-        return StringArgumentType.string();
+        if (type == int.class) return IntegerArgument.integer((int) entry.min(), (int) entry.max());
+        else if (type == double.class) return DoubleArgument.doubleArg(entry.min(), entry.max());
+        else if (type == float.class) return FloatArgument.floatArg((float) entry.min(), (float) entry.max());
+        //~ if >= 26.4 'BoolArgumentType' -> 'BooleanArgument'
+        else if (type == boolean.class) return BooleanArgument.bool();
+        return StringArgument.string();
+        //~}
     }
 
     public int setValueFromArg(CommandContext<CommandSourceStack> context, String action) {
-        if (type == int.class) return setValue(context.getSource(), IntegerArgumentType.getInteger(context, VALUE), action);
-        else if (type == double.class) return setValue(context.getSource(), DoubleArgumentType.getDouble(context, VALUE), action);
-        else if (type == float.class) return setValue(context.getSource(), FloatArgumentType.getFloat(context, VALUE), action);
-        else if (type == boolean.class) return setValue(context.getSource(), BoolArgumentType.getBool(context, VALUE), action);
-        return setValue(context.getSource(), StringArgumentType.getString(context, VALUE), action);
+        //~ if >= 26.4 'ArgumentType' -> 'Argument' {
+        if (type == int.class) return setValue(context.getSource(), IntegerArgument.getInteger(context, VALUE), action);
+        else if (type == double.class) return setValue(context.getSource(), DoubleArgument.getDouble(context, VALUE), action);
+        else if (type == float.class) return setValue(context.getSource(), FloatArgument.getFloat(context, VALUE), action);
+        //~ if >= 26.4 'BoolArgumentType' -> 'BooleanArgument'
+        else if (type == boolean.class) return setValue(context.getSource(), BooleanArgument.getBool(context, VALUE), action);
+        return setValue(context.getSource(), StringArgument.getString(context, VALUE), action);
+        //~}
     }
     private int setValue(CommandSourceStack source, Object value, String action) {
         boolean add = Objects.equals(action, "add");
