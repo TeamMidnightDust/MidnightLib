@@ -1,3 +1,8 @@
+### MidnightLib v1.10.1
+
+- Fix dedicated server crash on 26.4
+- Add Arabic translations (by [A-AL-ANAZI](https://github.com/A-AL-ANAZI)) 
+
 ## MidnightLib v1.10.0
 
 - Improved dialogs (with macOS support, finally!)

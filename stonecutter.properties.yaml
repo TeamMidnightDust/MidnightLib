@@ -1,6 +1,6 @@
 mod:
   name: MidnightLib
-  version: 1.10.0
+  version: 1.10.1
   group: eu.midnightdust
   id: midnightlib
 
